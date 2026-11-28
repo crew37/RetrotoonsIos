@@ -98,9 +98,15 @@ body{background:radial-gradient(circle at 82% 0,#7542b3 0,transparent 27%),linea
   .now h2{font-size:15px}
   .eyebrow,.live{display:none}
 }
+/* ===== Splash ===== */
+#splash{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#ffe45c 0%,#ffb300 45%,#ff7a18 100%);transition:opacity .6s ease,visibility .6s}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#splash img{width:min(60vw,320px);max-height:60dvh;height:auto;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(0,0,0,.25));animation:splashIn .7s ease both}
+@keyframes splashIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><img src="splash.png" alt="" onerror="this.remove()"></div>
 <main class="app">
   <header class="top">
     <div class="brand"><span class="mark">R</span><span>RETRO<b>TOONS</b></span></div>
@@ -329,6 +335,14 @@ setInterval(updateClock, 1000);
 render();
 selectChannel(current);
 $(".channel.active")?.scrollIntoView({ block:"center" });
+
+// Splash: se oculta tras cargar la página (mínimo 2 s)
+(function(){
+  const splash = document.getElementById("splash"), t0 = Date.now();
+  const hide = () => setTimeout(() => { splash.classList.add("hide"); setTimeout(() => splash.remove(), 700); }, Math.max(0, 2000 - (Date.now() - t0)));
+  if (document.readyState === "complete") hide(); else window.addEventListener("load", hide);
+  setTimeout(hide, 5000);
+})();
 </script>
 <script src="pwa.js" defer></script>
 </body>
