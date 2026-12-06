@@ -2,418 +2,337 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>RetroToons TV · Navidad con Papá Noel</title>
+
+  <!-- iPhone / iOS -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="RetroToons">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#4a0a14">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" type="image/png" href="icon.png">
 
   <style>
     :root{
-      --violeta:#5a0f1c;
-      --amarillo:#ffd52d;
-      --rojo:#d62839;
+      --amarillo:#ffd86b;
+      --rojo:#c8102e;
       --verde:#1f8a4c;
-      --texto:#fff8f0;
-      --suave:#bfd8c8;
-      --foco:#ffdc3d;
+      --texto:#fff6e5;
+      --suave:#f1d9b8;
+      --foco:#ffd86b;
+      --sat:env(safe-area-inset-top,0px);
+      --sar:env(safe-area-inset-right,0px);
+      --sab:env(safe-area-inset-bottom,0px);
+      --sal:env(safe-area-inset-left,0px);
     }
 
-    *{box-sizing:border-box}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 
     html,body{
       margin:0;
       height:100vh;
+      height:100dvh;
       overflow:hidden;
-      background:#0b2a1e;
+      overscroll-behavior:none;
+      background:#4a0a14;
       color:var(--texto);
-      font-family:Arial,Helvetica,sans-serif;
-      -webkit-font-smoothing: antialiased;
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,Helvetica,sans-serif;
+      -webkit-font-smoothing:antialiased;
+      -webkit-text-size-adjust:100%;
+      -webkit-touch-callout:none;
+      touch-action:manipulation;
     }
 
     body{
       background:
-        radial-gradient(circle at 82% 0,#b32a3a 0,transparent 27%),
-        radial-gradient(circle at 5% 100%,#1f8a4c55 0,transparent 35%),
-        linear-gradient(125deg,#0a2a1c,#14503a 55%,#0b2a1e);
+        radial-gradient(circle at 15% 0,#ff6b5555 0,transparent 30%),
+        radial-gradient(circle at 90% 100%,#ffd86b22 0,transparent 35%),
+        linear-gradient(135deg,#4a0a14,#8d1226 55%,#5a0b18);
     }
+
+    button{font-family:inherit;-webkit-appearance:none;appearance:none}
 
     /* ===== Decoración navideña ===== */
-    #snow{
-      position:fixed; inset:0; width:100%; height:100%;
-      pointer-events:none; z-index:50;
-    }
+    #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 
     .garland{
-      position:fixed; top:0; left:0; right:0; height:22px;
-      display:flex; justify-content:space-around;
-      pointer-events:none; z-index:40;
-      background:
-        radial-gradient(ellipse 60px 14px at 50% 0,#0f5a35 0,#0f5a35 90%,transparent 100%) 0 0/60px 12px repeat-x;
+      position:fixed;top:var(--sat);left:0;right:0;height:22px;
+      display:flex;justify-content:space-around;
+      pointer-events:none;z-index:40;
+      background:radial-gradient(ellipse 60px 14px at 50% 0,#0f5a35 0,#0f5a35 90%,transparent 100%) 0 0/60px 12px repeat-x;
     }
     .garland i{
-      width:9px; height:13px; margin-top:8px;
+      width:9px;height:13px;margin-top:8px;
       border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
       background:var(--c);
-      box-shadow:0 0 10px 3px var(--c);
+      box-shadow:0 0 6px 2px var(--c);
       animation:twinkle 1.6s ease-in-out infinite;
       animation-delay:var(--d);
     }
     @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
 
     .ground{
-      position:fixed; left:0; right:0; bottom:0; height:16px;
-      pointer-events:none; z-index:30;
+      position:fixed;left:0;right:0;bottom:0;height:calc(16px + var(--sab));
+      pointer-events:none;z-index:30;
       background:
         radial-gradient(circle at 20px 16px,#fff 0,#fff 15px,transparent 16px) 0 0/40px 16px repeat-x,
         linear-gradient(#fff,#e4eef7);
       box-shadow:0 -4px 14px rgba(255,255,255,.25);
     }
 
-    .snowman{display:block;flex:none}
-    .snowman.sm{width:50px;height:62px}
-    .snowman.lg{
-      position:absolute; right:12px; bottom:100%;
-      width:64px; height:80px; margin-bottom:-6px;
-      pointer-events:none;
+    .sleigh{
+      position:fixed;left:0;top:var(--sat);
+      display:flex;align-items:center;
+      font-size:34px;white-space:nowrap;
+      pointer-events:none;z-index:45;
+      animation:vuelo 26s linear infinite;
+      will-change:transform;
     }
-
-    .app{
-      height:100vh;
-      display:flex;
-      flex-direction:column;
-      padding:calc(2vh + 14px) 2.5vw calc(2vh + 14px);
-      position:relative;
-    }
-
-    .top{
-      height:8vh;
-      min-height:56px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      margin-bottom:1.5vh;
-    }
-
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:14px;
-      font-size:26px;
-      font-weight:900;
-      letter-spacing:.8px;
-    }
-
-    .brand b{color:var(--amarillo)}
-
-    .mark{
-      position:relative;
-      display:grid;
-      place-items:center;
-      background:var(--rojo);
-      color:#fff;
-      height:50px;
-      width:50px;
-      border-radius:12px;
-      font-size:32px;
-      font-style:italic;
-      border:3px solid #fff;
-    }
-    .mark::before{ /* gorro */
-      content:"🎅";
-      position:absolute;
-      top:-18px; left:-10px;
-      font-size:22px;
-      transform:rotate(-20deg);
-      display:none;
-    }
-
-    .clock{display:flex;align-items:center;gap:12px;text-align:right}
-    .clock strong{display:block;font-size:28px;line-height:1}
-    .clock small{color:var(--suave);font-size:12px;text-transform:capitalize}
-
-    .layout{
-      display:grid;
-      grid-template-columns:260px 1fr;
-      gap:24px;
-      flex:1;
-      min-height:0;
-    }
-
-    .side {display:flex;flex-direction:column;min-height:0}
-
-    .head{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      margin-bottom:10px;
-    }
-    .head h1{margin:0;font-size:14px;letter-spacing:1.5px}
-    .head span{color:var(--amarillo);font-size:11px;font-weight:bold}
-
-    .channels{
-      flex:1;
-      min-height:0;
-      overflow-y:auto;
-      padding-right:4px;
-      scroll-behavior:smooth;
-    }
-    .channels::-webkit-scrollbar{width:5px}
-    .channels::-webkit-scrollbar-thumb{background:#c0394a;border-radius:3px}
-
-    .channel{
-      display:grid;
-      grid-template-columns:28px 38px 1fr 18px;
-      align-items:center;
-      gap:10px;
-      width:100%;
-      margin:4px 0;
-      padding:9px 10px;
-      border:2px solid transparent;
-      border-radius:10px;
-      background:transparent;
-      color:#fff;
-      cursor:pointer;
-      text-align:left;
-      transition:background .15s ease,transform .15s ease,border-color .15s ease;
-    }
-
-    .channel:hover,
-    .channel:focus,
-    .channel.focused{
-      background:#1c6b45;
-      border-color:var(--foco);
-      outline:none;
-      transform:scale(1.02);
-      box-shadow:0 6px 16px rgba(0,0,0,.4);
-    }
-
-    .channel.active{
-      background:linear-gradient(90deg,#e23a4c,#b3202f);
-      box-shadow:0 4px 12px rgba(0,0,0,.5);
-      color:#fff;
-      font-weight:bold;
-    }
-    .channel.active.focused{border-color:#fff}
-
-    .num{font-size:11px;font-weight:bold;opacity:.75}
-
-    .logo{
-      display:grid;
-      place-items:center;
-      height:30px;
-      border-radius:6px;
-      background:#1f8a4c;
-      color:#fff;
-      font-size:11px;
-      font-weight:900;
-    }
-    .active .logo{background:#fff;color:#b3202f}
-
-    .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
-
-    .play{visibility:hidden;font-size:12px}
-    .active .play{visibility:visible}
-
-    .hint{color:#bfd8c8;font-size:11px;line-height:1.4;margin:10px 0 0 0}
-
-    .main-content{
-      display:flex;
-      flex-direction:column;
-      min-height:0;
-      justify-content:space-between;
-    }
-
-    .playerwrap{
-      position:relative;
-      flex:1;
-      min-height:0;
-      aspect-ratio:16/9;
-      max-height:60vh;
-      overflow:hidden;
-      background:#06140e;
-      border:3px solid #d62839;
-      border-radius:14px;
-      box-shadow:0 0 0 3px #1f8a4c,0 16px 35px rgba(0,0,0,.8);
-      transition:border-color .2s ease,box-shadow .2s ease;
-    }
-
-    .playerwrap:focus,
-    .playerwrap.focused{
-      border-color:var(--foco);
-      outline:none;
-      box-shadow:0 0 0 3px rgba(255,213,45,.45),0 16px 35px rgba(0,0,0,.8);
-    }
-
-    .player,.player iframe,.player video{
-      width:100%;
-      height:100%;
-      border:0;
-      background:#000;
-    }
-
-    .loading{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      height:100%;
-      color:var(--suave);
-      font-size:16px;
-    }
-
-    .playerwrap:fullscreen{
-      width:100vw;
-      height:100vh;
-      border:0;
-      border-radius:0;
-      max-height:none;
-      box-shadow:none;
-    }
-
-    .now{display:flex;align-items:center;gap:14px;margin:1.2vh 0}
-
-    .live{
-      padding:6px 12px;
-      border-radius:20px;
-      background:#e93860;
-      font-size:11px;
-      font-weight:bold;
-    }
-    .live i{
-      display:inline-block;
-      width:6px;height:6px;
-      margin-right:5px;
-      border-radius:50%;
-      background:#fff;
-    }
-
-    .eyebrow{
-      margin:0 0 2px;
-      color:var(--amarillo);
-      font-size:10px;
-      font-weight:bold;
-      letter-spacing:1.2px;
-    }
-    .now h2{margin:0;font-size:22px}
-
-    .fav{
-      margin-left:auto;
-      border:2px solid transparent;
-      background:rgba(255,255,255,.08);
-      border-radius:10px;
-      width:44px;height:44px;
-      display:grid;
-      place-items:center;
-      color:var(--amarillo);
-      font-size:24px;
-      cursor:pointer;
-      transition:background .15s ease,border-color .15s ease;
-    }
-    .fav:focus,.fav:hover{background:#1c6b45;border-color:var(--foco);outline:none}
-
-    .tip{
-      position:relative;
-      padding:10px 90px 10px 14px;
-      border-left:3px solid var(--rojo);
-      border-radius:6px;
-      background:#0f3a28;
-      color:#dcebe2;
-      font-size:12px;
-    }
-
-    @media(max-width:760px){
-      html,body{height:auto;overflow:auto}
-      .app{height:auto;padding:36px 16px 34px}
-      .layout{display:block}
-      .side{margin-bottom:20px}
-      .channels{display:flex;gap:7px;max-height:none;overflow:auto}
-      .channel{flex:0 0 170px;grid-template-columns:26px 38px 1fr}
-      .play,.hint{display:none}
-      .playerwrap{max-height:none}
-      .clock .snowman{display:none}
-    }
-  </style>
-  <style>
-    :root{--amarillo:#ffd86b;--rojo:#c8102e;--verde:#1f8a4c;--texto:#fff6e5;--suave:#f1d9b8;--foco:#ffd86b}
-    html,body{background:#4a0a14}
-    body{background:
-      radial-gradient(circle at 15% 0,#ff6b5555 0,transparent 30%),
-      radial-gradient(circle at 90% 100%,#ffd86b22 0,transparent 35%),
-      linear-gradient(135deg,#4a0a14,#8d1226 55%,#5a0b18)}
-    .mark{background:#fff;color:#c8102e;border-color:#1f8a4c}
-    .brand b{color:#ffd86b}
-    .channels::-webkit-scrollbar-thumb{background:#ffd86b}
-    .channel:hover,.channel:focus,.channel.focused{background:#a3162e;border-color:#ffd86b}
-    .channel.active{background:linear-gradient(90deg,#1f8a4c,#126b39);box-shadow:0 4px 12px rgba(0,0,0,.5)}
-    .logo{background:#fff2;color:#fff6e5;border:1px solid #ffd86b88}
-    .active .logo{background:#fff6e5;color:#126b39}
-    .hint{color:#f1d9b8}
-    .playerwrap{
-      border:7px solid transparent;
-      background:linear-gradient(#06140e,#06140e) padding-box,
-                 repeating-linear-gradient(45deg,#fff 0 12px,#d62839 12px 24px) border-box;
-      box-shadow:0 16px 35px rgba(0,0,0,.8)}
-    .playerwrap:focus,.playerwrap.focused{
-      background:linear-gradient(#06140e,#06140e) padding-box,
-                 repeating-linear-gradient(45deg,#ffd86b 0 12px,#fff 12px 24px) border-box;
-      box-shadow:0 0 22px #ffd86b99,0 16px 35px rgba(0,0,0,.8)}
-    .live{background:#1f8a4c}
-    .fav:focus,.fav:hover{background:#a3162e;border-color:#ffd86b}
-    .tip{background:#3a0810;border-left-color:#ffd86b;color:#f6e6cf}
-    .snowman.lg{width:70px;height:87px}
-    .sleigh{position:fixed;top:26px;left:-340px;font-size:34px;white-space:nowrap;letter-spacing:2px;
-      pointer-events:none;z-index:45;animation:vuelo 26s linear infinite;
-      filter:drop-shadow(0 0 8px #ffd86b)}
-    @keyframes vuelo{
-      0%{left:-340px;top:34px}
-      20%{top:18px}
-      40%{top:40px}
-      50%,100%{left:105vw;top:26px}
-    }
-    @media(prefers-reduced-motion:reduce){.sleigh{display:none}}
-  </style>
-  <style>
-    .sleigh{display:flex;align-items:center;font-size:34px;letter-spacing:0}
-    .sleigh svg{flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+    .sleigh svg{flex:none}
     .renos{display:inline-block;transform:scaleX(-1);margin-left:2px}
-    .snowman.sm{width:58px;height:72px}
-    .snowman.lg{width:80px;height:99px}
-  </style>
-  <style>
-    .sleigh{left:0;top:0;animation:vuelo2 26s linear infinite;will-change:transform;filter:none}
-    .sleigh svg{filter:none}
-    @keyframes vuelo2{
+    @keyframes vuelo{
       0%{transform:translate(-360px,34px)}
       20%{transform:translate(22vw,18px)}
       40%{transform:translate(60vw,40px)}
       50%,100%{transform:translate(105vw,26px)}
     }
-    .garland i{box-shadow:0 0 6px 2px var(--c)}
     .paused .sleigh,.paused .garland i{animation-play-state:paused}
+    @media(prefers-reduced-motion:reduce){.sleigh{display:none}}
+
+    .snowman{display:block;flex:none}
+    .snowman.sm{width:58px;height:72px}
+    .snowman.lg{
+      position:absolute;right:12px;bottom:100%;
+      width:80px;height:99px;margin-bottom:-6px;
+      pointer-events:none;
+    }
+
+    /* ===== Layout (escritorio / TV) ===== */
+    .app{
+      height:100vh;height:100dvh;
+      display:flex;flex-direction:column;
+      padding:
+        calc(2vh + 14px + var(--sat))
+        calc(2.5vw + var(--sar))
+        calc(2vh + 14px + var(--sab))
+        calc(2.5vw + var(--sal));
+      position:relative;
+    }
+
+    .top{
+      height:8vh;min-height:56px;
+      display:flex;align-items:center;justify-content:space-between;
+      margin-bottom:1.5vh;
+    }
+    .brand{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:900;letter-spacing:.8px}
+    .brand b{color:var(--amarillo)}
+    .mark{
+      display:grid;place-items:center;
+      background:#fff;color:var(--rojo);
+      height:50px;width:50px;border-radius:12px;
+      font-size:32px;font-style:italic;
+      border:3px solid var(--verde);
+    }
+    .clock{display:flex;align-items:center;gap:12px;text-align:right}
+    .clock strong{display:block;font-size:28px;line-height:1}
+    .clock small{color:var(--suave);font-size:12px;text-transform:capitalize}
+
+    .layout{display:grid;grid-template-columns:260px 1fr;gap:24px;flex:1;min-height:0}
+    .side{display:flex;flex-direction:column;min-height:0}
+
+    .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+    .head h1{margin:0;font-size:14px;letter-spacing:1.5px}
+    .head span{color:var(--amarillo);font-size:11px;font-weight:bold}
+
+    .channels{
+      flex:1;min-height:0;
+      overflow-y:auto;
+      -webkit-overflow-scrolling:touch;
+      overscroll-behavior:contain;
+      padding-right:4px;
+      scroll-behavior:smooth;
+    }
+    .channels::-webkit-scrollbar{width:5px}
+    .channels::-webkit-scrollbar-thumb{background:var(--amarillo);border-radius:3px}
+
+    .channel{
+      display:grid;
+      grid-template-columns:28px 38px 1fr 18px;
+      align-items:center;gap:10px;
+      width:100%;min-height:48px;
+      margin:4px 0;padding:9px 10px;
+      border:2px solid transparent;border-radius:10px;
+      background:transparent;color:#fff;
+      cursor:pointer;text-align:left;
+      transition:background .15s ease,transform .15s ease,border-color .15s ease;
+    }
+    .channel:focus,
+    .channel.focused{
+      background:#a3162e;border-color:var(--amarillo);
+      outline:none;transform:scale(1.02);
+      box-shadow:0 6px 16px rgba(0,0,0,.4);
+    }
+    @media(hover:hover){
+      .channel:hover{background:#a3162e;border-color:var(--amarillo);transform:scale(1.02);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+    }
+    .channel:active{background:#a3162e}
+    .channel.active{
+      background:linear-gradient(90deg,#1f8a4c,#126b39);
+      box-shadow:0 4px 12px rgba(0,0,0,.5);
+      font-weight:bold;
+    }
+    .channel.active.focused{border-color:#fff}
+
+    .num{font-size:11px;font-weight:bold;opacity:.75}
+    .logo{
+      display:grid;place-items:center;height:30px;border-radius:6px;
+      background:#fff2;color:var(--texto);border:1px solid #ffd86b88;
+      font-size:11px;font-weight:900;
+    }
+    .active .logo{background:var(--texto);color:#126b39}
+    .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+    .play{visibility:hidden;font-size:12px}
+    .active .play{visibility:visible}
+
+    .hint{color:var(--suave);font-size:11px;line-height:1.4;margin:10px 0 0}
+
+    .main-content{display:flex;flex-direction:column;min-height:0;justify-content:space-between}
+
+    .playerwrap{
+      position:relative;flex:1;min-height:0;
+      aspect-ratio:16/9;max-height:60vh;
+      overflow:hidden;
+      background:#06140e;
+      border:7px solid transparent;
+      background:
+        linear-gradient(#06140e,#06140e) padding-box,
+        repeating-linear-gradient(45deg,#fff 0 12px,#d62839 12px 24px) border-box;
+      border-radius:14px;
+      box-shadow:0 16px 35px rgba(0,0,0,.8);
+    }
+    .playerwrap:focus,.playerwrap.focused{
+      outline:none;
+      background:
+        linear-gradient(#06140e,#06140e) padding-box,
+        repeating-linear-gradient(45deg,#ffd86b 0 12px,#fff 12px 24px) border-box;
+      box-shadow:0 0 22px #ffd86b99,0 16px 35px rgba(0,0,0,.8);
+    }
+    .player,.player iframe,.player video{width:100%;height:100%;border:0;background:#000;display:block}
+    .player video{object-fit:contain}
+    .loading{display:flex;align-items:center;justify-content:center;height:100%;color:var(--suave);font-size:16px}
+
+    .playerwrap:fullscreen,.playerwrap:-webkit-full-screen{
+      width:100vw;height:100vh;border:0;border-radius:0;max-height:none;box-shadow:none;
+    }
+
+    .now{display:flex;align-items:center;gap:12px;margin:1.2vh 0}
+    .live{padding:6px 12px;border-radius:20px;background:#1f8a4c;font-size:11px;font-weight:bold;white-space:nowrap}
+    .live i{display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:#fff}
+    .info{min-width:0}
+    .eyebrow{margin:0 0 2px;color:var(--amarillo);font-size:10px;font-weight:bold;letter-spacing:1.2px}
+    .now h2{margin:0;font-size:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+    .actions{margin-left:auto;display:flex;gap:8px}
+    .fav,.fs{
+      border:2px solid transparent;background:rgba(255,255,255,.12);
+      border-radius:10px;width:44px;height:44px;
+      display:grid;place-items:center;
+      color:var(--amarillo);font-size:22px;cursor:pointer;
+      transition:background .15s ease,border-color .15s ease;
+    }
+    .fav:focus,.fs:focus{background:#a3162e;border-color:var(--amarillo);outline:none}
+    .fav:active,.fs:active{background:#a3162e}
+    @media(hover:hover){.fav:hover,.fs:hover{background:#a3162e;border-color:var(--amarillo)}}
+
+    .tip{
+      position:relative;
+      padding:10px 90px 10px 14px;
+      border-left:3px solid var(--amarillo);border-radius:6px;
+      background:#3a0810;color:#f6e6cf;font-size:12px;
+    }
+    .tip a,.tip .cafe{color:#ffd52d;font-weight:bold}
+
+    /* ===== iPhone vertical ===== */
+    @media(max-width:760px){
+      .app{
+        padding:
+          calc(28px + var(--sat))
+          calc(12px + var(--sar))
+          calc(22px + var(--sab))
+          calc(12px + var(--sal));
+      }
+      .top{height:auto;min-height:0;margin-bottom:8px}
+      .brand{font-size:20px;gap:10px}
+      .mark{width:38px;height:38px;font-size:24px;border-radius:10px}
+      .brand .snowman,.clock .snowman{display:none}
+      .clock strong{font-size:22px}
+      .clock small{font-size:11px}
+
+      .layout{display:flex;flex-direction:column;gap:8px}
+      .main-content{display:contents}
+
+      .playerwrap{order:1;flex:none;width:100%;max-height:none;border-width:5px;border-radius:12px}
+      .now{order:2;margin:0;gap:10px}
+      .now h2{font-size:17px}
+      .live{padding:5px 9px;font-size:10px}
+      .side{order:3;flex:1;min-height:0}
+      .tip{order:4;flex:none;padding:8px 10px;font-size:11px}
+
+      .head{margin-bottom:6px}
+      .channels{padding-right:0;scroll-behavior:auto}
+      .channel{
+        margin:3px 0;min-height:52px;
+        grid-template-columns:24px 40px 1fr 16px;
+        transform:none !important;box-shadow:none;
+      }
+      .name{font-size:15px}
+      .hint,.snowman.lg{display:none}
+
+      .sleigh svg{width:80px;height:54px}
+      .sleigh{font-size:22px}
+    }
+
+    /* ===== iPhone horizontal ===== */
+    @media(orientation:landscape) and (max-height:500px){
+      .app{
+        padding:
+          calc(8px + var(--sat))
+          calc(10px + var(--sar))
+          calc(8px + var(--sab))
+          calc(10px + var(--sal));
+      }
+      .top,.tip,.hint,.sleigh,.garland,.snowman.lg{display:none}
+      .layout{display:grid;grid-template-columns:min(36%,240px) 1fr;gap:12px}
+      .main-content{display:flex;flex-direction:column;justify-content:flex-start}
+      .playerwrap{order:0;flex:1;min-height:0;width:100%;aspect-ratio:auto;max-height:none;border-width:4px;border-radius:10px}
+      .now{order:0;margin:6px 0 0}
+      .now h2{font-size:15px}
+      .side{order:0}
+      .channel{min-height:44px}
+    }
   </style>
 </head>
 
 <body>
-  <!-- Muñeco de nieve reutilizable -->
+  <!-- Símbolos SVG reutilizables -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="muneco" viewBox="0 0 100 124">
-      <!-- brazos -->
-      <path d="M30 70 L8 56 M8 56 L4 48 M8 56 L2 58 M70 70 L92 56 M92 56 L96 48 M92 56 L98 58"
-            stroke="#6b4423" stroke-width="3" stroke-linecap="round" fill="none"></path>
-      <!-- cuerpo -->
+      <path d="M30 70 L8 56 M8 56 L4 48 M8 56 L2 58 M70 70 L92 56 M92 56 L96 48 M92 56 L98 58" stroke="#6b4423" stroke-width="3" stroke-linecap="round" fill="none"></path>
       <circle cx="50" cy="94" r="28" fill="#fff" stroke="#c9d9e8" stroke-width="2"></circle>
       <circle cx="50" cy="62" r="21" fill="#fff" stroke="#c9d9e8" stroke-width="2"></circle>
       <circle cx="50" cy="36" r="16" fill="#fff" stroke="#c9d9e8" stroke-width="2"></circle>
-      <!-- botones -->
       <circle cx="50" cy="78" r="2.6" fill="#222"></circle>
       <circle cx="50" cy="90" r="2.6" fill="#222"></circle>
       <circle cx="50" cy="102" r="2.6" fill="#222"></circle>
-      <!-- cara -->
       <circle cx="44" cy="32" r="2.2" fill="#222"></circle>
       <circle cx="56" cy="32" r="2.2" fill="#222"></circle>
       <path d="M50 37 L65 40 L50 42 Z" fill="#ff8a1f"></path>
       <path d="M42 43 Q50 49 58 43" stroke="#222" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
-      <!-- bufanda -->
       <path d="M32 52 Q50 62 68 52 L68 59 Q50 69 32 59 Z" fill="#d62839"></path>
       <rect x="60" y="56" width="9" height="20" rx="3" fill="#d62839"></rect>
-      <!-- gorro -->
       <rect x="32" y="22" width="36" height="5" rx="2" fill="#222"></rect>
       <rect x="39" y="6" width="22" height="18" rx="2" fill="#222"></rect>
       <rect x="39" y="16" width="22" height="4" fill="#d62839"></rect>
@@ -422,41 +341,33 @@
       <defs>
         <linearGradient id="sc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2475a"></stop><stop offset="1" stop-color="#b30f27"></stop></linearGradient>
       </defs>
-      <!-- botas -->
       <rect x="29" y="106" width="17" height="15" rx="6" fill="#2b1a14"></rect><rect x="54" y="106" width="17" height="15" rx="6" fill="#2b1a14"></rect>
       <rect x="27" y="117" width="21" height="5" rx="2.5" fill="#6b4226"></rect><rect x="52" y="117" width="21" height="5" rx="2.5" fill="#6b4226"></rect>
-      <!-- brazos -->
       <path d="M27 72 L11 58" stroke="url(#sc)" stroke-width="13" stroke-linecap="round"></path>
       <path d="M73 72 L86 90" stroke="url(#sc)" stroke-width="13" stroke-linecap="round"></path>
       <circle cx="9" cy="54" r="7.5" fill="#fff" stroke="#e3e6ef" stroke-width="1.5"></circle>
       <circle cx="87" cy="94" r="7.5" fill="#fff" stroke="#e3e6ef" stroke-width="1.5"></circle>
-      <!-- cuerpo -->
       <path d="M21 110 Q14 66 50 60 Q86 66 79 110 Z" fill="url(#sc)"></path>
       <rect x="19" y="101" width="62" height="11" rx="5.5" fill="#fff" stroke="#e3e6ef" stroke-width="1.5"></rect>
       <rect x="45.5" y="62" width="9" height="40" rx="2" fill="#fff"></rect>
       <rect x="22" y="82" width="56" height="9" fill="#2b1a14"></rect>
       <rect x="42" y="79" width="16" height="15" rx="3" fill="#ffd25a" stroke="#d9a31f" stroke-width="2"></rect>
       <rect x="47" y="84" width="6" height="5" rx="1" fill="#2b1a14"></rect>
-      <!-- cabeza -->
       <circle cx="50" cy="40" r="21" fill="#ffd9bf"></circle>
       <circle cx="37" cy="45" r="4.5" fill="#ff9aa8" opacity=".75"></circle><circle cx="63" cy="45" r="4.5" fill="#ff9aa8" opacity=".75"></circle>
-      <!-- barba -->
       <g fill="#fff" stroke="#e3e6ef" stroke-width="1.2">
         <circle cx="31" cy="50" r="8"></circle><circle cx="69" cy="50" r="8"></circle>
         <circle cx="38" cy="59" r="9.5"></circle><circle cx="62" cy="59" r="9.5"></circle>
         <circle cx="50" cy="64" r="10.5"></circle>
       </g>
       <g fill="#fff"><circle cx="38" cy="58" r="8.5"></circle><circle cx="62" cy="58" r="8.5"></circle><circle cx="50" cy="62" r="9.5"></circle><circle cx="34" cy="50" r="7"></circle><circle cx="66" cy="50" r="7"></circle></g>
-      <!-- bigote, nariz, boca -->
       <ellipse cx="43" cy="50" rx="9" ry="5.5" fill="#fff" stroke="#e3e6ef" stroke-width="1.2" transform="rotate(12 43 50)"></ellipse>
       <ellipse cx="57" cy="50" rx="9" ry="5.5" fill="#fff" stroke="#e3e6ef" stroke-width="1.2" transform="rotate(-12 57 50)"></ellipse>
       <circle cx="50" cy="45" r="5" fill="#ff7f8c"></circle><circle cx="48.5" cy="43.5" r="1.4" fill="#fff" opacity=".8"></circle>
       <path d="M44 56 Q50 62 56 56 Q50 59 44 56 Z" fill="#b8434a"></path>
-      <!-- ojos felices y cejas -->
       <path d="M35 38 Q39.5 32.5 44 38" stroke="#2b1a14" stroke-width="2.6" fill="none" stroke-linecap="round"></path>
       <path d="M56 38 Q60.5 32.5 65 38" stroke="#2b1a14" stroke-width="2.6" fill="none" stroke-linecap="round"></path>
       <ellipse cx="40" cy="31" rx="6" ry="2.6" fill="#fff"></ellipse><ellipse cx="60" cy="31" rx="6" ry="2.6" fill="#fff"></ellipse>
-      <!-- gorro -->
       <path d="M28 33 Q26 5 52 5 Q70 5 76 22 Q79 31 73 33 Z" fill="url(#sc)"></path>
       <path d="M74 20 Q89 22 90 40" stroke="url(#sc)" stroke-width="11" stroke-linecap="round" fill="none"></path>
       <rect x="26" y="27" width="48" height="12" rx="6" fill="#fff" stroke="#e3e6ef" stroke-width="1.5"></rect>
@@ -505,19 +416,11 @@
 
         <nav id="list" class="channels" aria-label="Lista de Canales"></nav>
 
-        <p class="hint">
-          ↑ ↓ Elegir canal · OK reproducir · → reproductor · OK pantalla completa
-        </p>
+        <p class="hint">↑ ↓ Elegir canal · OK reproducir · → reproductor · OK pantalla completa</p>
       </aside>
 
       <section class="main-content">
-        <div
-          id="playerWrap"
-          class="playerwrap"
-          tabindex="0"
-          role="button"
-          aria-label="Reproductor de video. Presiona OK para pantalla completa."
-        >
+        <div id="playerWrap" class="playerwrap" tabindex="0" role="group" aria-label="Reproductor de video">
           <div id="player" class="player">
             <div class="loading">Cargando canal…</div>
           </div>
@@ -526,18 +429,21 @@
         <div class="now">
           <span class="live"><i></i> EN VIVO</span>
 
-          <div>
+          <div class="info">
             <p class="eyebrow">MIRANDO AHORA</p>
             <h2 id="title">Cargando…</h2>
           </div>
 
-          <button id="fav" class="fav" type="button" aria-label="Agregar a favoritos"></button>
+          <div class="actions">
+            <button id="fs" class="fs" type="button" aria-label="Pantalla completa">⛶</button>
+            <button id="fav" class="fav" type="button" aria-label="Agregar a favoritos"></button>
+          </div>
         </div>
 
         <div class="tip">
           <b>Apoya el Proyecto:</b>
           Si quieres ayudar con este proyecto, dona un cafecito.
-          <span style="color: #ffd52d;"><b>Cafecito.app/retrotoons2026</b></span>
+          <span class="cafe">Cafecito.app/retrotoons2026</span>
           <svg class="snowman lg" aria-hidden="true"><use href="#santa"></use></svg>
         </div>
       </section>
@@ -548,203 +454,53 @@
 
   <script>
     const channels = [
-      {
-        id: "retrotoons",
-        name: "RetroToons",
-        short: "RT",
-        stream: "https://183.giatvcdn.com/giatv/giatv-Retrotoonstv/Retrotoonstv/playlist.m3u8"
-      },
-      {
-        id: "jetix",
-        name: "Jetix",
-        short: "JTX",
-        stream: "https://183.giatvcdn.com/giatv/giatv-MYJETIXRETRO/MYJETIXRETRO/chunks.m3u8"
-      },
-      {
-        id: "Canal-lms",
-        name: "Canal LMS | Mexico",
-        short: "LMS",
-        stream: "https://183.giatvcdn.com/ssh101/ssh101/canallms/chunks.m3u8"
-      },
-      {
-        id: "Janimotion",
-        name: "Janimotion",
-        short: "JMT ",
-        stream: "https://janimotion.com/hls/janimotion/index.m3u8"
-      },
-      {
-        id: "Extrema",
-        name: "Xtrema kids",
-        short: "XKD ",
-        stream: "https://627bb251f23c7.streamlock.net:444/ExtremaKids/ExtremaKids/chunklist_w2104703531.m3u8"
-      },
-      {
-        id: "best-clasicos-tv",
-        name: "Best Clasicos TV",
-        short: "BCTV",
-        stream: "https://acceso.mediosdecostarica.com:3873/hybrid/play.m3u8"
-      },
-      {
-        id: "cartoon-network",
-        name: "Cartoon Network",
-        short: "CN",
-        embed: "https://ok.ru/videoembed/8896438738686?nochat=1"
-      },
-      {
-        id: "fox-kids",
-        name: "Fox Kids",
-        short: "FK",
-        embed: "https://ok.ru/videoembed/8967999463166?nochat=1"
-      },
-      {
-        id: "nick-at-nite",
-        name: "Nick At Nite",
-        short: "N@N",
-        embed: "https://ok.ru/videoembed/9194603093758?nochat=1"
-      },
-      {
-        id: "cartoon-cartoon",
-        name: "Cartoon Cartoon",
-        short: "CC",
-        embed: "https://ok.ru/videoembed/10378284506878?nochat=1"
-      },
-      {
-        id: "energeek-retro",
-        name: "EnerGeek Retro",
-        short: "EGR",
-        stream: "https://cl-2.backend.energeek.cl/bkp/egretroweb/tracks-v1a1/mono.ts.m3u8?token=W3bEnerG33k2026"
-      },
-      {
-        id: "magic-kids-argentina",
-        name: "Magic Kids TV Argentina",
-        short: "MKA",
-        stream: "https://183.giatvcdn.com/giatv/giatv-magicplus/magicplus/chunks.m3u8"
-      },
-      {
-        id: "magic-kids-ok",
-        name: "Magic Kids OK",
-        short: "MKO",
-        stream: "https://kali.vdopanel.com:3365/stream/play.m3u8"
-      },
-      {
-        id: "magic-kids",
-        name: "Magic Kids",
-        short: "MGK",
-        stream: "https://kiiroilabs.ddns.net/magickids/stream/stream.m3u8"
-      },
-      {
-        id: "retromagico",
-        name: "RetroMagico",
-        short: "RM",
-        stream: "https://183.giatvcdn.com/ssh101/ssh101/retromagicocnl/chunks.m3u8"
-      },
-      {
-        id: "dreiko-tv",
-        name: "Dreiko TV",
-        short: "DT",
-        stream: "https://cloudvideo.servers10.com:8081/8020/index.m3u8"
-      },
-      {
-        id: "cartoon-clasic",
-        name: "Cartoon Clasic",
-        short: "CC",
-        stream: "https://rpn.bozztv.com/gusa/gusa-cartoonclassics/tracks-v1a1/mono.m3u8"
-      },
-      {
-        id: "retro-tv-hd",
-        name: "Retro TV HD",
-        short: "RHD",
-        stream: "https://stream.enlineatv.net/hls/retrotv/index.m3u8"
-      },
-      {
-        id: "tv-retro-palmares",
-        name: "TV Retro Palmares",
-        short: "TRP",
-        stream: "https://183.giatvcdn.com/ssh101/ssh101/tvretropalmares/chunks.m3u8"
-      },
-      {
-        id: "tv-los-pitufos",
-        name: "TV Los Pitufos",
-        short: "PIT",
-        stream: "https://imps-smrfs.otteravision.com/imps/smrfs/smrfs.m3u8"
-      },
-      {
-        id: "delmi-galicia",
-        name: "Delmi Galicia",
-        short: "DEL",
-        stream: "https://183.giatvcdn.com/giatvplayout7/giatv-210596/tracks-v1a1/mono.ts.m3u8"
-      },
-      {
-        id: "pantalla-clasica",
-        name: "Pantalla Clásica EC",
-        short: "PCE",
-        stream: "https://183.giatvcdn.com/ssh101/ssh101/pantallaclasics/chunks.m3u8"
-      },
-      {
-        id: "sumaq-tv",
-        name: "Sumaq TV",
-        short: "SUM",
-        stream: "https://183.giatvcdn.com/ssh101/ssh101/makins/chunks.m3u8"
-      },
-      {
-        id: "mi-television-clasica",
-        name: "Mi Televisión Clásica",
-        short: "MTC",
-        stream: "https://mitv.getstreamhosting.com:1936/live/live/chunklist_w1917734841.m3u8"
-      },
-      {
-        id: "tele-clasica",
-        name: "Tele Clásica",
-        short: "TCL",
-        stream: "https://vtm1.msinteractiva.com/teleclasica/teleclasica/playlist.m3u8"
-      },
-      {
-        id: "cn-city",
-        name: "CN City",
-        short: "CNC",
-        stream: "https://envivo.cncity.live/hls/envivo.m3u8"
-      },
-      {
-        id: "retro-plus",
-        name: "Retro Plus",
-        short: "RP",
-        stream: "https://video06.logicahost.com.br/aretroplustv01/aretroplustv01/main_stream.m3u8"
-      },
-      {
-        id: "zyoontv",
-        name: "Zyoon TV",
-        short: "ZTV",
-        stream: "https://live20.bozztv.com/giatv/giatv-ZYOONTV/ZYOONTV/chunks.m3u8"
-      },
-      {
-        id: "Cuento-Cripta",
-        name: "Cuentos de la Cripta 24/7",
-        short: "CDC",
-        stream: "https://183.giatvcdn.com/giatvplayout7/giatv-210858/tracks-v1a1/mono.ts.m3u8"
-      },
-      {
-        id: "Tele-Mas",
-        name: "Tele Mas",
-        short: "TMS",
-        stream: "https://acceso.mediosdecostarica.com:3192/hybrid/play.m3u8"
-      }
+      { id: "retrotoons", name: "RetroToons", short: "RT", stream: "https://183.giatvcdn.com/giatv/giatv-Retrotoonstv/Retrotoonstv/playlist.m3u8" },
+      { id: "jetix", name: "Jetix", short: "JTX", stream: "https://183.giatvcdn.com/giatv/giatv-MYJETIXRETRO/MYJETIXRETRO/chunks.m3u8" },
+      { id: "Canal-lms", name: "Canal LMS | Mexico", short: "LMS", stream: "https://183.giatvcdn.com/ssh101/ssh101/canallms/chunks.m3u8" },
+      { id: "Janimotion", name: "Janimotion", short: "JMT", stream: "https://janimotion.com/hls/janimotion/index.m3u8" },
+      { id: "Extrema", name: "Xtrema kids", short: "XKD", stream: "https://627bb251f23c7.streamlock.net:444/ExtremaKids/ExtremaKids/chunklist_w2104703531.m3u8" },
+      { id: "best-clasicos-tv", name: "Best Clasicos TV", short: "BCTV", stream: "https://acceso.mediosdecostarica.com:3873/hybrid/play.m3u8" },
+      { id: "cartoon-network", name: "Cartoon Network", short: "CN", embed: "https://ok.ru/videoembed/8896438738686?nochat=1" },
+      { id: "fox-kids", name: "Fox Kids", short: "FK", embed: "https://ok.ru/videoembed/8967999463166?nochat=1" },
+      { id: "nick-at-nite", name: "Nick At Nite", short: "N@N", embed: "https://ok.ru/videoembed/9194603093758?nochat=1" },
+      { id: "cartoon-cartoon", name: "Cartoon Cartoon", short: "CC", embed: "https://ok.ru/videoembed/10378284506878?nochat=1" },
+      { id: "energeek-retro", name: "EnerGeek Retro", short: "EGR", stream: "https://cl-2.backend.energeek.cl/bkp/egretroweb/tracks-v1a1/mono.ts.m3u8?token=W3bEnerG33k2026" },
+      { id: "magic-kids-argentina", name: "Magic Kids TV Argentina", short: "MKA", stream: "https://183.giatvcdn.com/giatv/giatv-magicplus/magicplus/chunks.m3u8" },
+      { id: "magic-kids-ok", name: "Magic Kids OK", short: "MKO", stream: "https://kali.vdopanel.com:3365/stream/play.m3u8" },
+      { id: "magic-kids", name: "Magic Kids", short: "MGK", stream: "https://kiiroilabs.ddns.net/magickids/stream/stream.m3u8" },
+      { id: "retromagico", name: "RetroMagico", short: "RM", stream: "https://183.giatvcdn.com/ssh101/ssh101/retromagicocnl/chunks.m3u8" },
+      { id: "dreiko-tv", name: "Dreiko TV", short: "DT", stream: "https://cloudvideo.servers10.com:8081/8020/index.m3u8" },
+      { id: "cartoon-clasic", name: "Cartoon Clasic", short: "CC", stream: "https://rpn.bozztv.com/gusa/gusa-cartoonclassics/tracks-v1a1/mono.m3u8" },
+      { id: "retro-tv-hd", name: "Retro TV HD", short: "RHD", stream: "https://stream.enlineatv.net/hls/retrotv/index.m3u8" },
+      { id: "tv-retro-palmares", name: "TV Retro Palmares", short: "TRP", stream: "https://183.giatvcdn.com/ssh101/ssh101/tvretropalmares/chunks.m3u8" },
+      { id: "tv-los-pitufos", name: "TV Los Pitufos", short: "PIT", stream: "https://imps-smrfs.otteravision.com/imps/smrfs/smrfs.m3u8" },
+      { id: "delmi-galicia", name: "Delmi Galicia", short: "DEL", stream: "https://183.giatvcdn.com/giatvplayout7/giatv-210596/tracks-v1a1/mono.ts.m3u8" },
+      { id: "pantalla-clasica", name: "Pantalla Clásica EC", short: "PCE", stream: "https://183.giatvcdn.com/ssh101/ssh101/pantallaclasics/chunks.m3u8" },
+      { id: "sumaq-tv", name: "Sumaq TV", short: "SUM", stream: "https://183.giatvcdn.com/ssh101/ssh101/makins/chunks.m3u8" },
+      { id: "mi-television-clasica", name: "Mi Televisión Clásica", short: "MTC", stream: "https://mitv.getstreamhosting.com:1936/live/live/chunklist_w1917734841.m3u8" },
+      { id: "tele-clasica", name: "Tele Clásica", short: "TCL", stream: "https://vtm1.msinteractiva.com/teleclasica/teleclasica/playlist.m3u8" },
+      { id: "cn-city", name: "CN City", short: "CNC", stream: "https://envivo.cncity.live/hls/envivo.m3u8" },
+      { id: "retro-plus", name: "Retro Plus", short: "RP", stream: "https://video06.logicahost.com.br/aretroplustv01/aretroplustv01/main_stream.m3u8" },
+      { id: "zyoontv", name: "Zyoon TV", short: "ZTV", stream: "https://live20.bozztv.com/giatv/giatv-ZYOONTV/ZYOONTV/chunks.m3u8" },
+      { id: "Cuento-Cripta", name: "Cuentos de la Cripta 24/7", short: "CDC", stream: "https://183.giatvcdn.com/giatvplayout7/giatv-210858/tracks-v1a1/mono.ts.m3u8" },
+      { id: "Tele-Mas", name: "Tele Mas", short: "TMS", stream: "https://acceso.mediosdecostarica.com:3192/hybrid/play.m3u8" }
     ];
 
-    const kickIndex = -1; // (sin uso; se mantiene por compatibilidad)
     let current = 0, cursor = 0, hlsInstance = null, loadTimer = 0, retries = 0;
 
     const $ = s => document.querySelector(s);
     const listEl = $("#list"), playerEl = $("#player"), wrapEl = $("#playerWrap");
-    const titleEl = $("#title"), favEl = $("#fav");
+    const titleEl = $("#title"), favEl = $("#fav"), fsEl = $("#fs");
 
     let favorites;
     try { favorites = new Set(JSON.parse(localStorage.getItem("retrotoons-favorites") || "[]")); }
     catch (e) { favorites = new Set(); }
 
-    /* ---------- Lista de canales: se construye UNA sola vez ---------- */
+    /* ---------- Lista de canales ---------- */
     const items = channels.map((ch, i) => {
       const b = document.createElement("button");
       b.className = "channel";
+      b.type = "button";
       b.dataset.index = i;
       b.innerHTML =
         '<span class="num">' + String(i + 1).padStart(2, "0") + '</span>' +
@@ -761,7 +517,6 @@
       if (b) selectChannel(+b.dataset.index);
     });
 
-    // Solo toca los 2 botones que cambian (antes se recreaban los 32 en cada tecla)
     let shownActive = -1, shownFocus = -1;
     function paint() {
       if (shownActive !== current) {
@@ -776,16 +531,25 @@
       }
     }
 
-    /* ---------- Reproductor: un solo <video> reutilizado ---------- */
+    /* ---------- Reproductor ---------- */
     const video = document.createElement("video");
-    video.controls = true; video.autoplay = true; video.playsInline = true;
+    video.controls = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    video.setAttribute("x-webkit-airplay", "allow");
     const loadingEl = document.createElement("div");
     loadingEl.className = "loading";
     loadingEl.textContent = "Cargando canal…";
     let iframe = null;
 
+    // Safari de iPhone reproduce HLS de forma nativa (más eficiente en batería)
+    const nativeHls = !!video.canPlayType("application/vnd.apple.mpegurl");
+
     function tryPlay() {
-      video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
+      const p = video.play();
+      if (p && p.catch) p.catch(() => { video.muted = true; const q = video.play(); if (q && q.catch) q.catch(() => {}); });
     }
 
     function stopMedia() {
@@ -793,8 +557,9 @@
       if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
       video.pause();
       video.muted = false;
+      video.onloadedmetadata = null;
       video.removeAttribute("src");
-      video.load();                       // libera el buffer del canal anterior
+      video.load();
       if (iframe) { iframe.src = "about:blank"; iframe.remove(); iframe = null; }
     }
 
@@ -803,7 +568,11 @@
         video.title = channel.name;
         playerEl.replaceChildren(video);
 
-        if (window.Hls && Hls.isSupported()) {
+        if (nativeHls) {
+          video.src = channel.stream;
+          video.onloadedmetadata = tryPlay;
+          tryPlay();
+        } else if (window.Hls && Hls.isSupported()) {
           retries = 0;
           const hls = hlsInstance = new Hls({
             enableWorker: true,
@@ -832,7 +601,7 @@
           });
         } else {
           video.src = channel.stream;
-          video.oncanplay = tryPlay;
+          video.onloadedmetadata = tryPlay;
         }
       } else {
         const url = new URL(channel.embed);
@@ -845,6 +614,7 @@
         iframe.referrerPolicy = "unsafe-url";
         iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
         iframe.allowFullscreen = true;
+        iframe.setAttribute("playsinline", "");
         iframe.title = channel.name;
         playerEl.replaceChildren(iframe);
       }
@@ -861,12 +631,12 @@
 
       stopMedia();
       playerEl.replaceChildren(loadingEl);
-      loadTimer = setTimeout(() => startMedia(channel), 400);   // evita saturar al zapear rápido
+      loadTimer = setTimeout(() => startMedia(channel), 400);
     }
 
     function focusCursor() {
       const el = items[cursor];
-      el.focus();
+      el.focus({ preventScroll: true });
       el.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
@@ -876,10 +646,20 @@
       focusCursor();
     }
 
+    /* ---------- Pantalla completa (compatible con iPhone) ---------- */
+    function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement; }
+
     function toggleFullscreen() {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else wrapEl.requestFullscreen();
+      if (fsElement()) {
+        (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        return;
+      }
+      const rq = wrapEl.requestFullscreen || wrapEl.webkitRequestFullscreen;
+      if (rq) { rq.call(wrapEl); return; }
+      // iPhone: solo el <video> puede pasar a pantalla completa
+      if (video.isConnected && video.webkitEnterFullscreen) video.webkitEnterFullscreen();
     }
+    fsEl.onclick = toggleFullscreen;
 
     $("#count").textContent = channels.length + " CANALES";
 
@@ -897,16 +677,16 @@
       else if (k === "ArrowRight") { event.preventDefault(); wrapEl.focus(); }
       else if (k === "ArrowLeft" && active === wrapEl) { event.preventDefault(); focusCursor(); }
       else if (k === "Enter") {
+        if (active === favEl || active === fsEl) return;
         event.preventDefault();
         if (active === wrapEl) toggleFullscreen();
-        else if (active === favEl) favEl.click();
         else selectChannel(cursor);
       }
       else if (k.toLowerCase() === "f") toggleFullscreen();
-      else if (k === "Escape" && document.fullscreenElement) document.exitFullscreen();
+      else if (k === "Escape" && fsElement()) toggleFullscreen();
     };
 
-    /* ---------- Reloj: se actualiza 1 vez por minuto (antes: cada segundo) ---------- */
+    /* ---------- Reloj ---------- */
     const fmtTime = new Intl.DateTimeFormat("es-AR", { hour: "2-digit", minute: "2-digit" });
     const fmtDate = new Intl.DateTimeFormat("es-AR", { weekday: "long", day: "numeric", month: "short" });
     function updateClock() {
@@ -920,7 +700,7 @@
     paint();
     selectChannel(current);
 
-    /* ---------- Luces: menos bombillas ---------- */
+    /* ---------- Luces ---------- */
     (function () {
       const g = $("#garland"), colors = ["#ff3b4e", "#ffd52d", "#38d27a", "#4fb3ff"];
       const f = document.createDocumentFragment();
@@ -933,14 +713,12 @@
       g.appendChild(f);
     })();
 
-    /* ---------- Nieve: ligera ---------- */
-    // Canvas a media resolución (4x menos memoria), 30 fps, un solo trazo por cuadro,
-    // y se detiene en pantalla completa o con la pestaña oculta.
+    /* ---------- Nieve ligera ---------- */
     const snow = (function () {
       const canvas = $("#snow"), ctx = canvas.getContext("2d");
       const S = 0.5;
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const N = reduce ? 30 : (innerWidth < 760 ? 35 : 60);
+      const N = reduce ? 25 : (innerWidth < 760 ? 28 : 60);
       const f = [];
       let w = 0, h = 0, raf = 0, last = 0, rt = 0;
 
@@ -953,8 +731,8 @@
         o.x = Math.random() * w;
         o.y = initial ? Math.random() * h : -4;
         o.r = Math.random() * 1.4 + 0.5;
-        o.v = Math.random() * 45 + 25;       // px/s
-        o.s = Math.random() * 1.2 + 0.4;     // balanceo
+        o.v = Math.random() * 45 + 25;
+        o.s = Math.random() * 1.2 + 0.4;
         o.p = Math.random() * 6.28;
       }
       function draw() {
@@ -984,7 +762,9 @@
 
       size();
       for (let i = 0; i < N; i++) { f.push({}); reset(f[i], true); }
+      // iOS dispara resize al rotar y al mostrar/ocultar la barra de Safari
       addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(size, 250); });
+      addEventListener("orientationchange", () => { clearTimeout(rt); rt = setTimeout(size, 400); });
       if (reduce) draw();
 
       return {
@@ -994,12 +774,13 @@
     })();
 
     function syncAnimations() {
-      const off = document.hidden || !!document.fullscreenElement;
+      const off = document.hidden || !!fsElement();
       document.body.classList.toggle("paused", off);
       off ? snow.stop() : snow.start();
     }
     document.addEventListener("visibilitychange", syncAnimations);
     document.addEventListener("fullscreenchange", syncAnimations);
+    document.addEventListener("webkitfullscreenchange", syncAnimations);
     syncAnimations();
   </script>
 </body>
